@@ -1,0 +1,82 @@
+{
+  "name": "securiter-compte",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Securiter Compte",
+  "description": "Application de securite et de gestion de comptes",
+  "packageManager": "npm@11.11.0",
+  "main": "main.js",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "postbuild": "node scripts/copy-standalone.js",
+    "start": "next start",
+    "lint": "eslint .",
+    "electron:dev": "concurrently \"next dev --turbopack -p 3109\" \"wait-on http://127.0.0.1:3109 && electron .\"",
+    "electron:prepare": "node scripts/prepare-electron.js",
+    "electron:build": "next build && npm run electron:prepare && electron-builder --win --dir",
+    "electron:build-only": "npm run electron:prepare && electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "com.securitercompte.app",
+    "productName": "SECURITER COMPTE",
+    "asar": false,
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist-electron-V1-fixed"
+    },
+    "files": [
+      "package.json",
+      "main.js",
+      "electron/**/*",
+      "build/standalone/**/*"
+    ],
+    "win": {
+      "executableName": "SECURITER COMPTE",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "electron/icon.ico"
+    }
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.8",
+    "@mui/material": "^7.3.8",
+    "@mui/material-nextjs": "^9.0.1",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "jszip": "^3.10.2",
+    "next": "15.5",
+    "notistack": "^3.0.2",
+    "pdfjs-dist": "^4.10.38",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "uuid": "^9.0.1",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/uuid": "^10.0.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.12",
+    "typescript": "^5"
+  }
+}
